@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Production Multi Agent system · Harness Engineering</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <script src="{{ url_for('static', path='script.js') }}" defer></script>
+</head>
+<body>
+    {% set result = result | default(none) %}
+    {% set error = error | default(none) %}
+
+    <header class="site-header">
+        <div class="header-inner">
+            <span class="brand-mark" aria-hidden="true">H</span>
+            <span>Harness Engineering</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <div class="intro">
+            <h1>Production Multi Agent system</h1>
+            <p>Get help with technical issues, billing, or general questions.</p>
+        </div>
+
+        <div class="desk">
+            <section class="panel" aria-labelledby="question-title">
+                <form method="post" id="support-form">
+                    <h2 id="question-title">
+                        <label for="question">Your question</label>
+                    </h2>
+
+                    <textarea id="question" name="question" rows="6" required
+                        placeholder="Tell us what you need help with.">{{ question | default('') }}</textarea>
+
+                    <button class="submit" type="submit">
+                        <span class="submit-ready">Get support <span aria-hidden="true">→</span></span>
+                        <span class="submit-pending" hidden>Getting support…</span>
+                    </button>
+
+                    <div class="samples" aria-label="Example questions" hidden>
+                        <p>Try an example</p>
+                        <div class="sample-buttons">
+                            <button type="button" data-question="How can I troubleshoot a login error?">
+                                Technical
+                            </button>
+                            <button type="button" data-question="How much does the Pro plan cost?">
+                                Billing
+                            </button>
+                            <button type="button" data-question="What can you help me with?">
+                                General
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel response" aria-labelledby="response-title">
+                <div class="response-heading">
+                    <h2 id="response-title">Answer</h2>
+
+                    {% if result %}
+                        {% set route = result.get('route') or 'blocked' %}
+                        {% set route_labels = {
+                            'techincal': 'Technical',
+                            'technical': 'Technical',
+                            'billing': 'Billing',
+                            'general': 'General',
+                            'blocked': 'Blocked'
+                        } %}
+                        <span class="route{% if route == 'blocked' %} route-blocked{% endif %}">
+                            {{ route_labels.get(route, route | capitalize) }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <p class="response-status" id="response-status" role="status"></p>
+
+                {% if error %}
+                    <p class="error" role="alert">{{ error }}</p>
+                {% elif result %}
+                    <div class="answer">{{ result.get('final_answer') or result.get('draft') or 'No answer was returned.' }}</div>
+
+                    {% if result.get('trace') %}
+                        <details class="trace">
+                            <summary>Processing steps</summary>
+                            <ol>
+                                {% for step in result.trace %}
+                                    <li>{{ step | replace('Techincal', 'Technical') | replace('techincal', 'technical') }}</li>
+                                {% endfor %}
+                            </ol>
+                        </details>
+                    {% endif %}
+                {% else %}
+                    <div class="empty" id="response-placeholder">
+                        Submit a question to see the answer here.
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </main>
+</body>
+</html>

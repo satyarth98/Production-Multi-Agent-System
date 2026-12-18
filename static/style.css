@@ -1,0 +1,211 @@
+:root {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #25213a;
+    background: #f7f6fb;
+    --muted: #5f586d;
+    --border: #e4deed;
+    --accent: #5736a3;
+    --accent-light: #f0eafa;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.site-header {
+    background: #262039;
+    color: #fff;
+}
+
+.header-inner, .workspace {
+    width: min(68rem, calc(100% - 3rem));
+    margin-inline: auto;
+}
+
+.header-inner {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    gap: .75rem;
+    font-weight: 650;
+}
+
+.brand-mark {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: .5rem;
+    background: #e6d8ff;
+    color: #42277c;
+    font-weight: 800;
+}
+
+.workspace { padding-block: clamp(2.5rem, 7vw, 5.25rem); }
+.intro { margin-bottom: 2rem; }
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.1rem);
+    line-height: 1.05;
+    letter-spacing: -.065em;
+}
+
+.intro p {
+    margin: .8rem 0 0;
+    color: var(--muted);
+    font-size: 1.075rem;
+    line-height: 1.6;
+}
+
+.desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.panel {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: 1.125rem;
+    background: #fff;
+    box-shadow: 0 8px 26px #2d1c4809;
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.125rem;
+    letter-spacing: -.02em;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 9rem;
+    resize: vertical;
+    padding: .85rem 1rem;
+    border: 1px solid #cec4df;
+    border-radius: .75rem;
+    background: #fcfbfe;
+    color: inherit;
+    font: inherit;
+    line-height: 1.55;
+}
+
+textarea::placeholder { color: var(--muted); }
+
+button { font: inherit; cursor: pointer; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.submit {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: .7rem;
+    margin-top: 1rem;
+    padding: .65rem 1rem;
+    border: 0;
+    border-radius: .65rem;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 650;
+}
+
+.submit:hover { background: #432580; }
+.submit:disabled { opacity: .75; cursor: wait; }
+
+.samples {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.samples p {
+    margin: 0 0 .65rem;
+    color: var(--muted);
+    font-size: .875rem;
+}
+
+.sample-buttons { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+.sample-buttons button {
+    min-height: 2.25rem;
+    padding: .35rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--accent);
+    font-size: .875rem;
+}
+
+.sample-buttons button:hover { background: var(--accent-light); }
+
+.response { display: flex; flex-direction: column; }
+
+.response-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: 1rem;
+}
+
+.response-heading h2 { margin: 0; }
+
+.route {
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: #472882;
+    font-weight: 650;
+    font-size: .8rem;
+}
+
+.route-blocked, .error { background: #fff1ed; color: #8d3025; }
+
+.response-status { margin: 0; color: var(--accent); }
+.response-status:not(:empty) { margin-bottom: .75rem; }
+
+.empty {
+    display: grid;
+    flex: 1;
+    min-height: 10rem;
+    place-items: center;
+    padding: 1.25rem;
+    border: 1px dashed #d7cce7;
+    border-radius: .75rem;
+    background: #fbf9ff;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.empty[hidden] { display: none; }
+
+.answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+}
+
+.error { margin: 0; padding: .85rem 1rem; border-radius: .65rem; }
+
+.trace {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .9rem;
+}
+
+.trace summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+.trace ol { margin: .65rem 0 0; padding-left: 1.4rem; color: var(--muted); line-height: 1.65; }
+
+@media (max-width: 46rem) {
+    .header-inner, .workspace { width: calc(100% - 2rem); }
+}
